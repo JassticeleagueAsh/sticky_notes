@@ -1,0 +1,21 @@
+{% extends "notes/base.html" %}
+
+{% block content %}
+  <div class="panel">
+    {% if mode == "edit" %}
+      <h2>Edit Note</h2>
+    {% else %}
+      <h2>Create Note</h2>
+    {% endif %}
+
+    <form method="post" class="form">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Save</button>
+        <a class="btn" href="{% url 'note_list' %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

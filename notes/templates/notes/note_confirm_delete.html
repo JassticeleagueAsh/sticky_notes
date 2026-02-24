@@ -1,0 +1,16 @@
+{% extends "notes/base.html" %}
+
+{% block content %}
+  <div class="panel">
+    <h2>Delete Note</h2>
+    <p>Are you sure you want to delete: <strong>{{ note.title }}</strong>?</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-actions">
+        <button class="btn danger" type="submit">Yes, delete</button>
+        <a class="btn" href="{% url 'note_list' %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
