@@ -1,21 +1,28 @@
-{% extends "notes/base.html" %}
+{% extends "base.html" %}
+
+{% block title %}
+Create / Edit Note
+{% endblock %}
 
 {% block content %}
-  <div class="panel">
-    {% if mode == "edit" %}
-      <h2>Edit Note</h2>
+
+<h2>
+    {% if form.instance.pk %}
+        Edit Note
     {% else %}
-      <h2>Create Note</h2>
+        Create Note
     {% endif %}
+</h2>
 
-    <form method="post" class="form">
-      {% csrf_token %}
-      {{ form.as_p }}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
 
-      <div class="form-actions">
-        <button class="btn primary" type="submit">Save</button>
-        <a class="btn" href="{% url 'note_list' %}">Cancel</a>
-      </div>
-    </form>
-  </div>
+    <button type="submit">Save</button>
+</form>
+
+<br>
+
+<a href="{% url 'note_list' %}">⬅ Back to Notes</a>
+
 {% endblock %}
